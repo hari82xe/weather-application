@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check real-time weather conditions for cities around the world with WeatherNow.">
+    <title>WeatherNow | Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Header -->
+    <header class="topbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">☀</span>
+            WeatherNow
+        </a>
+
+        <span class="live-label">
+            <span class="live-dot"></span>
+            LIVE WEATHER
+        </span>
+    </header>
+
+    <main>
+
+        <!-- Introduction -->
+        <section class="intro">
+            <p class="eyebrow">YOUR PERSONAL WEATHER GUIDE</p>
+
+            <h1>Weather, wherever<br>life takes you.</h1>
+
+            <p class="subtitle">
+                Discover current weather conditions in cities around the world.
+            </p>
+        </section>
+
+        <!-- Search -->
+        <div class="search-wrap">
+
+            <form id="search-form" class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Search a city..."
+                    autocomplete="off"
+                    aria-label="Search city"
+                    aria-autocomplete="list"
+                    aria-controls="city-suggestions"
+                    required
+                >
+
+                <button type="submit" id="search-button">
+                    Search
+                </button>
+
+            </form>
+
+            <div
+                id="city-suggestions"
+                class="suggestions hidden"
+                role="listbox"
+            ></div>
+
+        </div>
+
+        <p id="status-message" class="status-message" role="status" aria-live="polite">
+            Start typing a city name to explore its weather.
+        </p>
+
+        <!-- Weather Dashboard -->
+        <section id="weather-card" class="weather-card hidden">
+
+            <div class="weather-heading">
+
+                <div>
+                    <p class="eyebrow">CURRENT WEATHER</p>
+
+                    <h2 id="city-name">City Name</h2>
+
+                    <p id="location-details" class="location-details">
+                        Country
+                    </p>
+                </div>
+
+                <div class="weather-icon" id="weather-icon">
+                    ☀️
+                </div>
+
+            </div>
+
+            <!-- Temperature -->
+            <div class="temperature-section">
+
+                <div class="temperature">
+                    <span id="temperature">--</span><span class="degree">°C</span>
+                </div>
+
+                <p id="weather-description" class="weather-description">
+                    Weather condition
+                </p>
+
+                <p id="feels-like" class="feels-like">
+                    Feels like --°C
+                </p>
+
+            </div>
+
+            <div class="weather-divider"></div>
+
+            <!-- Weather details -->
+            <div class="details-grid">
+
+                <div class="detail-card">
+                    <span class="detail-icon">💧</span>
+                    <div>
+                        <p class="detail-label">Humidity</p>
+                        <h3 id="humidity">--%</h3>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">🌬️</span>
+                    <div>
+                        <p class="detail-label">Wind Speed</p>
+                        <h3 id="wind-speed">-- km/h</h3>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">🌧️</span>
+                    <div>
+                        <p class="detail-label">Precipitation</p>
+                        <h3 id="precipitation">-- mm</h3>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <span class="detail-icon">🌡️</span>
+                    <div>
+                        <p class="detail-label">Feels Like</p>
+                        <h3 id="feels-like-detail">--°C</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="updated-time" class="updated-time"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>WeatherNow © 2026 · Powered by Open-Meteo</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
